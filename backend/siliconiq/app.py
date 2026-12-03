@@ -82,10 +82,12 @@ def asset_or_404(asset_id: str) -> dict:
 
 def record(asset_id: str, kind: str, payload: dict):
     created = datetime.now(timezone.utc).isoformat()
-    item_id, digest = str(uuid4()), canonical_hash(payload)
+    # Snapshot before returning the record so callers can embed it without a cycle.
+    snapshot = json.loads(json.dumps(payload, sort_keys=True))
+    item_id, digest = str(uuid4()), canonical_hash(snapshot)
     with db() as con:
-        con.execute("INSERT INTO evidence VALUES (?, ?, ?, ?, ?, ?)", (item_id, asset_id, kind, created, digest, json.dumps(payload, sort_keys=True)))
-    return {"id": item_id, "asset_id": asset_id, "kind": kind, "created_at": created, "sha256": digest, "payload": payload}
+        con.execute("INSERT INTO evidence VALUES (?, ?, ?, ?, ?, ?)", (item_id, asset_id, kind, created, digest, json.dumps(snapshot, sort_keys=True)))
+    return {"id": item_id, "asset_id": asset_id, "kind": kind, "created_at": created, "sha256": digest, "payload": snapshot}
 
 def get_private_key():
     if KEY_PATH.exists():

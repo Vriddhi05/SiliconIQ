@@ -16,7 +16,11 @@
 
 ## Workspace preview
 
-Screenshots must be captured from a running application. This checkout has not yet produced browser screenshots; see [`docs/screenshots/README.md`](docs/screenshots/README.md) for the capture checklist. No mockups are presented as product screenshots.
+The captures below were taken from the running application with Playwright. The screenshot index includes desktop and mobile captures for all twelve workspaces.
+
+![SiliconIQ fleet overview at desktop width](docs/screenshots/fleet-overview-desktop-chrome.png)
+
+[View the mobile fleet overview](docs/screenshots/fleet-overview-mobile-chrome.png) · [Browse all screenshots](docs/screenshots/README.md)
 
 ## Architecture
 
@@ -52,7 +56,7 @@ The API initializes a local SQLite file on startup. API schema: <http://localhos
 
 ```powershell
 cd frontend
-npm install
+npm ci
 $env:NEXT_PUBLIC_API_URL = "http://localhost:8000/api"
 npm run dev
 ```
@@ -77,9 +81,11 @@ cd frontend
 npm run typecheck
 npm run lint
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
-Automated backend coverage targets deterministic simulation, evidence completeness, grade boundaries, degradation, RUL reproducibility, valuation, lifecycle ranking, sustainability, API validation, persistence, and tamper rejection. Browser automation is not included in this first implementation. Do not treat an unrun command as passing.
+Automated backend coverage targets deterministic simulation, evidence completeness, grade boundaries, degradation, RUL reproducibility, valuation, lifecycle ranking, sustainability, API validation, persistence, and tamper rejection. Playwright covers all twelve routes at desktop and mobile widths, checks document overflow, exercises filtering and diagnostic inspection, recalculates assumptions, runs and exports a scenario, and verifies both valid and tampered passports. The screenshot run writes real browser captures under `docs/screenshots/`.
 
 ## Method notes
 
@@ -89,7 +95,7 @@ Hardware discovery probes NVML at request time. Simulation data is deterministic
 
 ### Health and degradation
 
-Health contributions currently cover thermal stability, ECC memory errors, performance index, and power efficiency. Missing measurements are omitted from the average, reduce completeness, and lower the confidence label. Rules and suggested inspections accompany the score. Trend comparison contrasts the first and second halves of the history with documented heuristic thresholds. This is a screening signal, not a causal diagnosis.
+Health contributions currently cover thermal stability, ECC memory errors, performance index, and power efficiency. Missing measurements are omitted from the average, reduce completeness, and lower the confidence label. Under 75% evidence completeness the condition is reported as insufficient evidence. Rules and suggested inspections accompany the score. Trend comparison contrasts the first and second halves of the history with documented heuristic thresholds. This is a screening signal, not a causal diagnosis.
 
 ### RUL experiment
 
@@ -122,8 +128,7 @@ See [`docs/security.md`](docs/security.md) for boundaries. This prototype usage 
 - RUL results use synthetic labels and have no demonstrated predictive validity on production hardware.
 - SQLite is intended for local demonstration, not concurrent fleet ingestion at scale.
 - There is no authentication, multi-user tenancy, role separation, background job queue, or production deployment.
-- Browser E2E, responsive screenshot review, and a demonstration recording remain to be completed in an environment with installable dependencies and browser automation.
-- Frontend verification, container build, and GitHub publication remain pending environment access; see the delivery report for the exact status.
+- A full database-backed, multi-user production deployment is not included.
 
 ## License
 

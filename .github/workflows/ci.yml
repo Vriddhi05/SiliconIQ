@@ -26,6 +26,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install
+      - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm run build
+      - run: pip install -r ../backend/requirements.txt
+        env:
+          SILICONIQ_PYTHON: python
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          SILICONIQ_PYTHON: python

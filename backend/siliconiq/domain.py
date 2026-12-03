@@ -87,7 +87,7 @@ def score_health(samples: list[dict[str, Any]]) -> dict[str, Any]:
     if perf is not None and perf < 85: rules.append("Performance index below 85")
     if not rules: rules.append("No critical threshold crossed in recent sample")
     score = round(sum(x[1] for x in available) / len(available)) if available else None
-    grade = "Insufficient evidence" if completeness < 50 or score is None else "A" if score >= 90 else "B" if score >= 80 else "C" if score >= 70 else "D" if score >= 55 else "F"
+    grade = "Insufficient evidence" if completeness < 75 or score is None else "A" if score >= 90 else "B" if score >= 80 else "C" if score >= 70 else "D" if score >= 55 else "F"
     conf = "high" if completeness >= 100 and len(samples) >= 24 else "moderate" if completeness >= 75 else "low"
     actions = ["Review recent telemetry and confirm sensor coverage"]
     if temp is not None and temp >= 78: actions.append("Inspect airflow, heatsink contact, and thermal interface")

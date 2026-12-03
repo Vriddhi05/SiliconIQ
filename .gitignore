@@ -5,14 +5,14 @@
 !.env.example
 __pycache__/
 *.py[cod]
+*.tsbuildinfo
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 node_modules/
+.npm-cache/
 .next/
 dist/
 coverage/
 playwright-report/
 test-results/
-docs/screenshots/*.png
-docs/screenshots/*.webm
