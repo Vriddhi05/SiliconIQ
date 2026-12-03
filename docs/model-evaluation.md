@@ -1,0 +1,5 @@
+# Synthetic RUL evaluation
+
+Each run creates 120 synthetic asset records from its explicit random seed. Remaining life is generated from age, temperature, ECC count, utilization, and noise. Asset IDs are unique; every fifth identity is held out, so 96 records train and 24 are evaluated. The primary model uses a Pandas feature frame and a Scikit-learn pipeline with `StandardScaler` and `Ridge(alpha=1.0)`. MAE is compared with an age-only baseline. A deterministic dependency-free ridge implementation keeps core smoke checks executable on offline hosts.
+
+The `/api/rul` response contains the executed MAE values. Asset estimates use the fitted model and an interval of 1.96 × held-out residual standard deviation. That interval is not validated or calibrated for real assets. The feature and label generator shares assumptions by construction, so this evaluation only tests implementation behavior under that generator. It does not establish real GPU RUL accuracy. External measured run-to-failure records, censored-survival methods, temporal evaluation, and real-world calibration remain future work.

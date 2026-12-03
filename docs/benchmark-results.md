@@ -1,0 +1,5 @@
+# Benchmark and model results
+
+No throughput, latency, browser performance, or production hardware benchmark is claimed. The RUL response computes synthetic held-out mean absolute error at request time and returns the actual value for that seed. A dependency-free local domain run on 2026-12-03 used seed 42, 120 synthetic assets, and a 96/24 asset-identity split: age-only baseline MAE was **20.70 months** and the fallback ridge MAE was **3.49 months**. The primary Scikit-learn path was not executable on this host because package registry access was denied; its measured result is therefore not claimed here. Run `GET /api/rul?seed=42` in the installed application to produce and download the configured evaluation output.
+
+The host was Windows 11, Python 3.12.6, with no NVIDIA device verification. The six dependency-free domain tests passed; the full FastAPI suite, frontend checks, browser review, and Docker build remain unverified because package access failed. These results describe the code's own synthetic generator only and have no production predictive validity.
